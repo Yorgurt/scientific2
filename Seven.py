@@ -79,7 +79,7 @@ if __name__ == "__main__":
             if ell > N // p:                  # overlap wider than a whole strip: not meaningful, skip
                 continue
             M, sets, setup_time = make_as_prec(A, N, p, ell)    # index sets + local matrices + LU factors
-            _, hist, k, t, tr = six.pcg(A, f, M)                     # iteration time only (setup excluded)
+            _, hist, k, t, tr = sixquestion.pcg(A, f, M)                     # iteration time only (setup excluded)
             rows.append((p, ell, ell * h, k, setup_time, t, max(len(s) for s in sets)))
 
     print(f"N={N}, n={(N+1)**2}")
